@@ -1,0 +1,83 @@
+{
+  "identifier" : "decode-storekit",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "59.00",
+      "familyShareable" : false,
+      "internalID" : "decode-lifetime-1",
+      "localizations" : [
+        {
+          "description" : "Unlock Decode Pro forever — unlimited decodes, iteration mode, all relationship presets, multi-language.",
+          "displayName" : "Decode Lifetime",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.atrium.decode.lifetime",
+      "referenceName" : "Decode Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_compatibilityTimeRate" : 1,
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : []
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "decode-pro-group",
+      "localizations" : [],
+      "name" : "Decode Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "5.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "decode-pro-monthly-1",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlimited decodes, iteration mode, all 20+ relationship presets, multi-language.",
+              "displayName" : "Decode Pro · Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.atrium.decode.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Decode Pro Monthly",
+          "subscriptionGroupID" : "decode-pro-group",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "39.00",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "decode-pro-yearly-1",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlimited decodes, iteration mode, all 20+ relationship presets, multi-language. Best value.",
+              "displayName" : "Decode Pro · Yearly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.atrium.decode.pro.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Decode Pro Yearly",
+          "subscriptionGroupID" : "decode-pro-group",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

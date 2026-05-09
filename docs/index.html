@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decode · Read Between the Lines</title>
+<meta name="description" content="Tell me what they meant. Tell them what you mean. Decode is the iOS app that reads between the lines of texts from your mom, boss, partner, mother-in-law.">
+<meta property="og:title" content="Decode · Read Between the Lines">
+<meta property="og:description" content="What they meant · what to say. On-device. No data leaves your phone.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --paper: #FBFAF7;
+    --paper-deep: #F2EFE8;
+    --subway: #0E0E0E;
+    --translation: #2C5F8D;
+    --yours: #3F6B4A;
+    --amber: #D4A24A;
+    --amber-soft: #F6DFB4;
+    --hairline: #BCB4A0;
+    --ink-soft: #4A4742;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--subway);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px; }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .brand {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .nav a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    margin-left: 16px;
+    font-size: 13px;
+  }
+  .nav a:hover { color: var(--subway); }
+
+  .hero {
+    text-align: left;
+    padding: 96px 0 60px;
+  }
+  .hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(44px, 7vw, 78px);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    color: var(--translation);
+    font-style: normal;
+  }
+  .hero h1 .amber {
+    background: linear-gradient(transparent 60%, var(--amber-soft) 60%);
+    font-style: normal;
+  }
+  .hero p {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 540px;
+    margin-bottom: 36px;
+  }
+  .cta {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 12px;
+    background: var(--subway);
+    color: var(--paper);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    font-size: 15px;
+  }
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .cta-secondary {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 2px;
+  }
+
+  /* "linguist's desk" demo block */
+  .demo {
+    background: var(--paper-deep);
+    border-radius: 18px;
+    padding: 28px;
+    margin-top: 56px;
+    margin-bottom: 80px;
+    border: 0.5px solid rgba(188, 180, 160, 0.4);
+  }
+  .demo .label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .demo .label::before {
+    content: "";
+    display: inline-block;
+    width: 18px; height: 2px;
+    background: currentColor;
+  }
+  .bubble {
+    background: var(--translation);
+    color: white;
+    display: inline-block;
+    padding: 12px 16px;
+    border-radius: 18px 18px 18px 4px;
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+  .bubble .hl {
+    background: var(--amber);
+    color: var(--subway);
+    padding: 0 4px;
+    border-radius: 2px;
+    font-weight: 600;
+  }
+  .meant {
+    border-left: 2px solid var(--amber);
+    padding-left: 12px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    margin-bottom: 16px;
+  }
+  .need {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--yours);
+  }
+
+  section {
+    padding: 56px 0;
+    border-top: 1px solid rgba(188, 180, 160, 0.35);
+  }
+  section h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+  section p { color: var(--ink-soft); margin-bottom: 12px; max-width: 580px; }
+  ul.features {
+    list-style: none;
+    margin: 24px 0;
+  }
+  ul.features li {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 18px;
+    align-items: flex-start;
+  }
+  ul.features li .dot {
+    width: 8px; height: 8px;
+    margin-top: 9px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  ul.features li .dot.t { background: var(--translation); }
+  ul.features li .dot.a { background: var(--amber); }
+  ul.features li .dot.y { background: var(--yours); }
+  ul.features li b { display: block; margin-bottom: 2px; font-weight: 600; }
+  ul.features li span { color: var(--ink-soft); font-size: 14px; }
+
+  .privacy-pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .privacy-pillars .pillar {
+    padding: 20px;
+    background: var(--paper-deep);
+    border-radius: 14px;
+  }
+  .privacy-pillars .pillar h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .privacy-pillars .pillar p {
+    font-size: 13px;
+    margin: 0;
+  }
+
+  footer {
+    padding: 48px 24px;
+    border-top: 1px solid rgba(188, 180, 160, 0.35);
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  footer a { color: var(--ink-soft); margin: 0 10px; }
+
+  @media (prefers-color-scheme: dark) {
+    body { background: #141414; color: #FBFAF7; }
+    .demo { background: #1F1F1F; border-color: rgba(255,255,255,0.08); }
+    section { border-color: rgba(255,255,255,0.08); }
+    .privacy-pillars .pillar { background: #1F1F1F; }
+    .cta { background: #FBFAF7; color: #0E0E0E; }
+    .cta-secondary { color: #B4ADA0; border-color: rgba(255,255,255,0.2); }
+    .hero h1 .amber { background: linear-gradient(transparent 60%, rgba(212,162,74,0.35) 60%); }
+    section p, ul.features li span, footer { color: #B4ADA0; }
+    footer a { color: #B4ADA0; }
+    .privacy-pillars .pillar p { color: #B4ADA0; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand">decode</div>
+  <div>
+    <a href="#how">how</a>
+    <a href="#privacy">privacy</a>
+    <a href="support.html">support</a>
+    <a href="privacy.html">policy</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero" style="border:0; padding-top:48px;">
+    <h1>tell me what <em>they</em> meant.<br>tell <span class="amber">them</span> what you mean.</h1>
+    <p>Paste a text from your mom, your boss, your partner. Decode reads between the lines, then drafts three reply versions: warmer, neutral, or with a boundary. Built for cross-cultural and intergenerational communication, where ChatGPT lacks calibration.</p>
+    <div class="cta-row">
+      <a href="#" class="cta">coming soon to App Store</a>
+      <a href="https://github.com/leexuanxuan95-dev/decode" class="cta-secondary">source on github</a>
+    </div>
+  </section>
+
+  <div class="demo">
+    <div class="label">what they said</div>
+    <div class="bubble">妈，今天吃什么？<span class="hl">随便</span>。</div>
+
+    <div class="label">what they meant</div>
+    <div class="meant">when she said "随便", she meant "i'm tired and want you to choose".</div>
+    <div class="meant">from someone with authority, terse = displeased. don't read it as casual.</div>
+
+    <div class="label">what they need</div>
+    <div class="need">a clean yes or no.</div>
+  </div>
+
+  <section id="how">
+    <h2>how it works.</h2>
+    <p>One paste. Three layers. Three drafts. No magic, no LLM phoning home — the decoding engine runs entirely on your phone.</p>
+    <ul class="features">
+      <li>
+        <span class="dot t"></span>
+        <div>
+          <b>3-layer decode</b>
+          <span>WHAT THEY SAID, WHAT THEY MEANT, WHAT THEY NEED — annotated with amber subtext markers on the words doing the most work.</span>
+        </div>
+      </li>
+      <li>
+        <span class="dot y"></span>
+        <div>
+          <b>3 reply drafts</b>
+          <span>Warmer · neutral · with a boundary. Hundreds of millions of distinct draft combinations, biased to your relationship and the tone of their message.</span>
+        </div>
+      </li>
+      <li>
+        <span class="dot a"></span>
+        <div>
+          <b>Iteration mode</b>
+          <span>"If I send this, what happens?" Decode plays three turns ahead — predicting their reply, their feeling, and the dominant risk in your draft.</span>
+        </div>
+      </li>
+      <li>
+        <span class="dot t"></span>
+        <div>
+          <b>Relationship library</b>
+          <span>20+ presets — mom (chinese / western), boss, partner, mother-in-law, japanese client, landlord. Each profile lives only on your device. "Forget" wipes it instantly.</span>
+        </div>
+      </li>
+      <li>
+        <span class="dot y"></span>
+        <div>
+          <b>Cross-cultural calibration</b>
+          <span>Trained signals for 随便, 都行, 没事, 妈妈不容易, 検討します, 難しい, إن شاء الله, "fine.", "we'll see", "per my last email", "noted." — phrases that mean different things in different rooms.</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="privacy">
+    <h2>privacy is the product.</h2>
+    <p>Texts are intimate. We refuse to build a business that treats them otherwise.</p>
+    <div class="privacy-pillars">
+      <div class="pillar">
+        <h3>on-device</h3>
+        <p>The decode engine is pure Swift. No LLM call. No analytics. No tracking.</p>
+      </div>
+      <div class="pillar">
+        <h3>no account</h3>
+        <p>No sign-up. No email. No phone number. Just open and decode.</p>
+      </div>
+      <div class="pillar">
+        <h3>forget instantly</h3>
+        <p>"Forget" wipes any relationship + its decoded history. There is no backup. No undo.</p>
+      </div>
+      <div class="pillar">
+        <h3>no selling data</h3>
+        <p>We don't have data to sell. That's the whole point.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>not in this app.</h2>
+    <ul class="features">
+      <li><span class="dot a"></span><div><b>No "is my partner toxic?" judgment.</b><span>We don't grade your relationships.</span></div></li>
+      <li><span class="dot a"></span><div><b>No "send this for me" button.</b><span>You always copy and send. Always.</span></div></li>
+      <li><span class="dot a"></span><div><b>No social sharing of decodes.</b><span>What's between you stays between you.</span></div></li>
+      <li><span class="dot a"></span><div><b>No streak punishment.</b><span>You don't owe Decode anything.</span></div></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  © 2026 Atrium · Decode<br>
+  <a href="privacy.html">privacy policy</a> · <a href="terms.html">terms</a> · <a href="support.html">support</a> · <a href="https://github.com/leexuanxuan95-dev/decode">github</a>
+</footer>
+
+</body>
+</html>

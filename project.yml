@@ -1,0 +1,91 @@
+name: Decode
+options:
+  bundleIdPrefix: com.atrium
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+  groupSortPosition: top
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    GCC_TREAT_WARNINGS_AS_ERRORS: NO
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: NO
+    ENABLE_HARDENED_RUNTIME: NO
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+targets:
+  Decode:
+    type: application
+    platform: iOS
+    sources:
+      - path: Decode/App
+      - path: Decode/Engine
+      - path: Decode/Models
+      - path: Decode/Persistence
+      - path: Decode/Subscription
+      - path: Decode/Theme
+      - path: Decode/Views
+      - path: Decode/Resources/Assets.xcassets
+        buildPhase: resources
+      - path: Decode/Resources/Decode.storekit
+        buildPhase: resources
+    info:
+      path: Decode/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Decode
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSRequiresIPhoneOS: true
+        UIRequiresFullScreen: false
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UILaunchScreen:
+          UIColorName: paper
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.atrium.decode
+        PRODUCT_NAME: Decode
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: NO
+
+  DecodeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: DecodeTests
+    dependencies:
+      - target: Decode
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.atrium.decode.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Decode:
+    build:
+      targets:
+        Decode: all
+        DecodeTests: [test]
+    run:
+      storeKitConfiguration: Decode/Resources/Decode.storekit
+    test:
+      targets:
+        - DecodeTests
+      storeKitConfiguration: Decode/Resources/Decode.storekit

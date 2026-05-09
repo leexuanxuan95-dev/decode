@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decode · Support</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    background: #FBFAF7; color: #0E0E0E; line-height: 1.6;
+    max-width: 720px; margin: 0 auto; padding: 64px 24px;
+  }
+  h1 { font-family: Georgia, serif; font-size: 38px; margin-bottom: 12px; }
+  h2 { font-family: Georgia, serif; font-size: 22px; margin-top: 36px; margin-bottom: 12px; }
+  p, li { color: #2C2C2A; margin-bottom: 12px; font-size: 16px; }
+  details {
+    background: #F2EFE8;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  details[open] summary { margin-bottom: 8px; }
+  a { color: #2C5F8D; }
+  .crumb { color: #4A4742; font-size: 13px; margin-bottom: 24px; }
+  .crumb a { color: #4A4742; }
+  .contact-card {
+    background: #F2EFE8; padding: 24px; border-radius: 14px;
+    margin-top: 32px;
+  }
+  .contact-card h2 { margin-top: 0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #141414; color: #FBFAF7; }
+    p, li { color: #C8C2B5; }
+    details, .contact-card { background: #1F1F1F; }
+    a { color: #6B9FCD; }
+    .crumb, .crumb a { color: #B4ADA0; }
+  }
+</style>
+</head>
+<body>
+<div class="crumb"><a href="index.html">← decode</a></div>
+<h1>Support</h1>
+
+<p>Decode is a small app made with care. If something is broken, weird, or just unclear, we want to hear about it.</p>
+
+<div class="contact-card">
+  <h2>Get help</h2>
+  <p><b>Email:</b> <a href="mailto:hello@atrium.app">hello@atrium.app</a></p>
+  <p><b>GitHub issues:</b> <a href="https://github.com/leexuanxuan95-dev/decode/issues">github.com/leexuanxuan95-dev/decode/issues</a></p>
+  <p><b>Response time:</b> 1–3 business days. Solo dev. No bots.</p>
+</div>
+
+<h2>FAQ</h2>
+
+<details>
+  <summary>Does Decode send my texts to ChatGPT or any LLM?</summary>
+  <p>No. The decoding engine runs entirely on your device using a Swift-native algorithm. There is no LLM call. There is no network round-trip for decode or reply generation. You can verify this in Settings → Engine — it lists 0 servers, 33+ cultural cues, 378M+ engine variants. The binary contains no networking SDK that talks to ours or anyone's analytics.</p>
+</details>
+
+<details>
+  <summary>Why are my decodes the same when I open the same message twice?</summary>
+  <p>Decode is intentionally deterministic. The same message + same relationship + same regen-count produces the same draft, so reopening a conversation doesn't shuffle the work you've already considered. To get a different draft, tap "regenerate" on the card — that increments a counter and produces a new combination.</p>
+</details>
+
+<details>
+  <summary>How do I really wipe my data?</summary>
+  <p>Three ways, in increasing strength:</p>
+  <ul>
+    <li>Open the relationship library, tap the "forget" button on a single profile.</li>
+    <li>Settings → "forget everything" wipes all profiles + all decoded history.</li>
+    <li>Delete the app from your home screen — iOS removes the app's container, including all of Decode's local data.</li>
+  </ul>
+</details>
+
+<details>
+  <summary>What does the free tier include?</summary>
+  <p>5 decodes per month. Access to 5 default relationship presets (mom-chinese, mom-western, dad, boss, partner). Pro unlocks unlimited decodes, iteration mode, voice mode, all 20+ presets, and multi-language coverage.</p>
+</details>
+
+<details>
+  <summary>I bought Pro and lost it after reinstalling.</summary>
+  <p>Open Pro paywall → tap "restore purchase". Decode reads your Apple ID's entitlements via StoreKit and re-unlocks Pro. If that doesn't work, email us with your purchase receipt date — we'll help you contact Apple.</p>
+</details>
+
+<details>
+  <summary>Decode misread the cultural context.</summary>
+  <p>The engine ships with calibrations for 8 cultures and 14 relationship roles, but cultural context is a vast space. If a phrase reads wrong to you, please email us the phrase + the role + what you'd expect it to mean — we add cues every release. We will not log the actual message you sent.</p>
+</details>
+
+<details>
+  <summary>Why no Android?</summary>
+  <p>Solo dev. iOS-first. If Decode finds the audience CONCEPT.md predicts, Android comes next.</p>
+</details>
+
+<details>
+  <summary>Will you add a "send for me" button?</summary>
+  <p>No. Hitting send is the human's job. Decode helps you understand and draft. The send button stays in your hand.</p>
+</details>
+
+<h2>Known issues</h2>
+<p>None at v1.0.0.</p>
+
+<h2>Bug reports</h2>
+<p>Filing a useful bug:</p>
+<ul>
+  <li>Device + iOS version (Settings → General → About)</li>
+  <li>What you tapped immediately before</li>
+  <li>What you saw vs what you expected</li>
+</ul>
+<p>Sending a screenshot is fine but not necessary — please redact the actual message text first.</p>
+
+<p style="margin-top:48px; color:#4A4742; font-size:13px;">
+Decode v1.0.0 · iOS 17+ · Atrium
+</p>
+
+</body>
+</html>
